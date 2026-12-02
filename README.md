@@ -56,6 +56,11 @@ this repository's Releases page before running it.
   preview in a pop-up gallery.
 - **Deployment control** - Enable or disable a whole mod, an individual component, or a
   single file. Drag rows to decide which mod wins a file conflict.
+- **Virtual deploy mode (experimental)** - Instead of copying mod files into the game
+  folder, link them into the game when it launches with **Launch Game**, so the install
+  stays untouched. `.dll` and `.ini` files are still copied because the game loads them
+  before the virtual filesystem hooks in. HMM must stay open while the game runs. The
+  mode is per game, off by default, and not recommended yet.
 - **Backups and restore** - Original game files are moved to `BackupFiles` the first time
   a mod overwrites them, and restored when the mod is disabled or removed.
 - **RE Engine PAK support** - Reads and rewrites PAK entry tables so loose mod files
@@ -87,6 +92,8 @@ this repository's Releases page before running it.
 - A writable folder for the app and its data
 - Optional: a Nexus Mods API key for metadata and update checks. Manual installation
   works without one.
+- Virtual deploy mode needs an internet connection the first time it is used, to
+  download the virtual filesystem components.
 - If a release note lists the .NET 10 Desktop Runtime as a requirement, install the
   [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) before
   launching HMM.
@@ -222,6 +229,7 @@ Everything is relative to the folder containing `HyuraModManager.exe`:
 | `DownloadedFiles\` | Original mod archives and dependency downloads |
 | `BackupFiles\` | Original game files moved aside during deployment |
 | `Cache\` | Deploy state, file hashes, and cached cover images |
+| `usvfs\` | Virtual filesystem components, downloaded when virtual mode is first used |
 
 > The Nexus API key is stored in `AppSettings.json` in plain text. Keep the HMM folder
 > private, and do not share or commit `AppSettings.json`.
@@ -236,6 +244,10 @@ Everything is relative to the folder containing `HyuraModManager.exe`:
 - **A mod does not appear correctly in HMM.** Check that the archive uses a supported
   format and that its folders match the game's install layout. A Hyura package with a
   `hyuramod.json` manifest is the most reliable option.
+- **A game launched in virtual mode starts without mods.** Virtual deploy mode is
+  experimental. Keep HMM open while the game runs, launch the game with **Launch Game**
+  instead of Steam, and switch the game back to **Copy** in **Game Settings** if the mods
+  still do not load.
 - **HMM does not start.** Extract the whole release archive, install the .NET Desktop
   Runtime if the release requires it, and check whether antivirus software quarantined
   a file.
@@ -278,7 +290,9 @@ first.
 
 HMM uses [CUE4Parse](https://github.com/Fortnite-API/CUE4Parse) for Unreal Engine package
 inspection, [7-Zip](https://www.7-zip.org/) for archive extraction, and the Nexus Mods
-API when an API key is provided. It also depends on Newtonsoft.Json,
+API when an API key is provided. Virtual deploy mode uses
+[usvfs](https://github.com/ModOrganizer2/usvfs) (GPL-3.0), downloaded from its official
+release on first use instead of being bundled. It also depends on Newtonsoft.Json,
 ini-parser-netstandard and SkiaSharp.
 
 Hyura Mod Manager is not affiliated with Nexus Mods, Capcom, or any game publisher.
