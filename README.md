@@ -59,8 +59,11 @@ this repository's Releases page before running it.
 - **Virtual deploy mode (experimental)** - Instead of copying mod files into the game
   folder, link them into the game when it launches with **Launch Game**, so the install
   stays untouched. `.dll` and `.ini` files are still copied because the game loads them
-  before the virtual filesystem hooks in. HMM must stay open while the game runs. The
-  mode is per game, off by default, and not recommended yet.
+  before the virtual filesystem hooks in. A separate host process keeps the links alive
+  after HMM closes and exits with the game; a tray icon closes it manually. While the game
+  runs, that game's mods are read-only. The arrow next to **Launch Game** creates a
+  desktop shortcut that starts the game through HMM. The mode is per game, off by
+  default, and not recommended yet.
 - **Backups and restore** - Original game files are moved to `BackupFiles` the first time
   a mod overwrites them, and restored when the mod is disabled or removed.
 - **RE Engine PAK support** - Reads and rewrites PAK entry tables so loose mod files
@@ -245,9 +248,8 @@ Everything is relative to the folder containing `HyuraModManager.exe`:
   format and that its folders match the game's install layout. A Hyura package with a
   `hyuramod.json` manifest is the most reliable option.
 - **A game launched in virtual mode starts without mods.** Virtual deploy mode is
-  experimental. Keep HMM open while the game runs, launch the game with **Launch Game**
-  instead of Steam, and switch the game back to **Copy** in **Game Settings** if the mods
-  still do not load.
+  experimental. Launch the game with **Launch Game** instead of Steam, and switch the game
+  back to **Copy** in **Game Settings** if the mods still do not load.
 - **HMM does not start.** Extract the whole release archive, install the .NET Desktop
   Runtime if the release requires it, and check whether antivirus software quarantined
   a file.
