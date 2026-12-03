@@ -135,7 +135,8 @@ An entry describes the game, not the mods:
 
 | Detail | What it is for |
 | --- | --- |
-| `ID` and `Name` | Stable identifier and the name shown in HMM. |
+| `ID` | Stable identifier. |
+| `Name` | Name shown in HMM. |
 | `Engine` | Which built-in support HMM uses (table below). |
 | `Executable` | The game's main `.exe`, relative to the install folder. HMM uses it to confirm the game is installed. |
 | `CoverURL` | A direct HTTPS link to a portrait cover. |
